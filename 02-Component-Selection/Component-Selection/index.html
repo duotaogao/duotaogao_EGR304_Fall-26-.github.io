@@ -621,6 +621,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Major Components
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#microcontroller-pin-table" class="md-nav__link">
     <span class="md-ellipsis">
       Microcontroller Pin Table
@@ -1031,6 +1040,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Major Components
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#microcontroller-pin-table" class="md-nav__link">
     <span class="md-ellipsis">
       Microcontroller Pin Table
@@ -1083,7 +1101,45 @@
 <h1 id="component-selection-user-interface-board">Component Selection: User Interface Board</h1>
 <p><strong>Duotao Gao</strong> · Team 103 (Duotao Gao, Gabriel Toneser Facchin, Zice Sun) · Project: <strong>GripRx</strong>, a prescription-based automatic-resistance grip trainer</p>
 <h2 id="overview">Overview</h2>
-<p>This page compares three candidate solutions for every major component of my subsystem, the user interface (UI) board, and explains which one I chose and why. The components follow the blocks of my individual block diagram: the speaker, the character LCD, the op amp for the audio amplifier the 5 V voltage regulator and the 9 V wall adapter. The microcontroller (PIC18F57Q43 Curiosity Nano) and the push buttons are not compared, as the assignment instructs. All five component belong to my individual subsystem and are labeled in bold as <strong>[Individual subsystem: UI board]</strong>.</p>
+<p>This page documents the component choices for the GripRx user interface board. The final board uses pushbuttons for session controls, a speaker for audible feedback, and a USB serial terminal for prototype status information.</p>
+<p>A 16×2 character LCD was considered during the initial design. Following instructor feedback in November, the team removed the LCD to simplify the prototype. The LCD comparison below records an early design option.</p>
+<h2 id="final-major-components">Final Major Components</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Selected part</th>
+<th>Role on the final UI board</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller board</td>
+<td>PIC18F57Q43 Curiosity Nano (DM164150)</td>
+<td>Reads the buttons, generates audio through the DAC, and handles UART communication.</td>
+</tr>
+<tr>
+<td>Audio amplifier</td>
+<td>MCP6004-I/P</td>
+<td>Amplifies the DAC signal for audible feedback.</td>
+</tr>
+<tr>
+<td>Speaker</td>
+<td>Same Sky CMS-3652-28L200</td>
+<td>Plays repetition ticks, completion tones, and alarms.</td>
+</tr>
+<tr>
+<td>5 V linear regulator</td>
+<td>L7805ABV-DG</td>
+<td>Converts the adapter input to the regulated 5 V rail.</td>
+</tr>
+<tr>
+<td>Wall adapter</td>
+<td>BestCH 9 V, 3 A (B09ZTKTLGW)</td>
+<td>Supplies power to the UI board.</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Speaker — [Individual subsystem: UI board]</strong></p>
 <ol>
 <li>
@@ -1171,7 +1227,7 @@
 </ol>
 <p><strong>Choice:</strong> Option 2: CMS-3652-28L200 speaker</p>
 <p><strong>Rationale:</strong> I chose the CMS-3652-28L200 because it is the cheapest among the three candidate models, compact in size, and comes with leads for easy connection to the J5. Its nominal impedance is 8Ω and the rated input power is 2W. The actual sound effect after being combined with the MCP6004 amplifier, series resistor and housing will be verified in the prototype test. This choice supports UX-05, which requires the end-of-target notification to be audible at 65 dBA or more at 0.5 m, and keeps the board within the MF-05 prototype cost target.</p>
-<p><strong>LCD Display — [Individual subsystem: UI board]</strong></p>
+<p><strong>LCD Display — Early Design Option</strong></p>
 <ol>
 <li>
 <p>NHD-0216K1Z-FL-YBW LCD Display</p>
@@ -1225,6 +1281,9 @@
 </tbody>
 </table>
 </li>
+</ol>
+<p><strong>Selected part:</strong> CMS-3652-28L200. Its size, cost, and wire leads made it a practical choice for the prototype. The leads connect to the J5 screw terminal. The speaker provides the completion notification for UX-05. Its 2 W rating describes the speaker's rated input power. The actual sound level depends on the amplifier and the assembled system.</p>
+<ol>
 <li>
 <p>NHD-0216K1Z-NSW-BBW-L LCD Display</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../image6.png" data-desc-position="bottom"><img alt="" src="../image6.png" width="250"></a></p>
@@ -1252,6 +1311,7 @@
 </table>
 </li>
 </ol>
+<p><strong>Early design choice:</strong> NHD-0216K1Z-FSW-FBW-L. Its format fit the original plan to show training information, and its lower backlight current reduced the estimated load. The final board omits the LCD, its dedicated GPIO connections, and its backlight load. Audible tones and the USB terminal provide prototype feedback.</p>
 <p><strong>Choice:</strong> Option 2: NHD-0216K1Z-FSW-FBW-L LCD display</p>
 <p><strong>Rationale:</strong> I choose Option 2 because it conforms to the planned 5V power supply, parallel interface and 16×2 character format, with a typical backlight current of 15mA. Although the base price has increased by $0.28, the typical backlight current has been reduced from 130mA to 15mA, which helps to alleviate the power supply burden on the UI board. Because the LCD comes on its own small PCB, I will confirm with the instructor that it is not considered a daughter board before ordering. This display supports UX-02 (grip force shown with 0.1 kgf resolution and updated at 5 Hz or faster) and UX-03 (resistance level, completed repetitions and target repetitions visible at the same time on the two 16-character lines).</p>
 <p><strong>Audio Op Amp — [Individual subsystem: UI board]</strong></p>
@@ -1543,158 +1603,169 @@ It is a common through-hole part with a documented alternate (LM2940CT-5.0), whi
 <p><strong>Choice:</strong> Option 4: BestCH 9V 3A AC/DC Power Adapter (issued in class), with the Mean Well GST18A09-P1J (Option 2) as the backup</p>
 <p><strong>Rationale:</strong> The power budget requires the external source to supply the full rating of every regulator connected to it, which is 1.5 A for the L7805ABV-DG. The BestCH adapter supplies 3 A, leaving 1.5 A to spare, and it is already issued in class at no cost. Its 9 V output gives the regulator its 2 V of dropout headroom while producing less heat than a 12 V supply. The Triad WSU090-1300 (1.3 A) and the SWI12-9-N-P5 (1.2 A) fail the power budget check, so the Mean Well GST18A09-P1J (2 A) is my backup if the class adapter fails its polarity and voltage checks. Because the BestCH adapter has no manufacturer datasheet, I will measure its polarity and no-load voltage before connecting the board. The Mean Well GST18A09-P1J is recorded as the documented alternate required by MF-04, and the class-issued adapter adds no cost to the MF-05 budget.</p>
 <h2 id="microcontroller-pin-table">Microcontroller Pin Table</h2>
-<p><em>Table: PIC18F57Q43 Curiosity Nano pin assignments on the UI board</em></p>
 <table>
 <thead>
 <tr>
-<th>MCU Pin</th>
+<th>PIC pin</th>
 <th>Function</th>
-<th>Connected Component</th>
+<th>Connection</th>
 <th>Direction</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>RA2</td>
-<td>DAC1 audio output</td>
-<td>Audio amplifier input (MCP6004)</td>
+<td>DAC1OUT1</td>
+<td>Volume control and MCP6004 audio circuit</td>
 <td>Output</td>
 </tr>
 <tr>
-<td>RE0</td>
-<td>LCD RS (register select)</td>
-<td>LCD pin 4</td>
+<td>RC2</td>
+<td>UART1 TX</td>
+<td>J1 pin 2, to the force-sensing board</td>
 <td>Output</td>
 </tr>
 <tr>
-<td>RE1</td>
-<td>LCD E (enable)</td>
-<td>LCD pin 6</td>
+<td>RC3</td>
+<td>UART1 RX</td>
+<td>J1 pin 1, from the force-sensing board</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>RF0</td>
+<td>UART3 TX</td>
+<td>Curiosity Nano USB serial interface</td>
 <td>Output</td>
 </tr>
 <tr>
-<td>RD4</td>
-<td>LCD data D4</td>
-<td>LCD pin 11</td>
-<td>Output</td>
+<td>RF1</td>
+<td>UART3 RX</td>
+<td>Curiosity Nano USB serial interface</td>
+<td>Input</td>
 </tr>
 <tr>
-<td>RD5</td>
-<td>LCD data D5</td>
-<td>LCD pin 12</td>
-<td>Output</td>
-</tr>
-<tr>
-<td>RD6</td>
-<td>LCD data D6</td>
-<td>LCD pin 13</td>
-<td>Output</td>
-</tr>
-<tr>
-<td>RD7</td>
-<td>LCD data D7</td>
-<td>LCD pin 14 (LCD R/W, pin 5, tied to GND)</td>
+<td>RD0</td>
+<td>UI_RUN</td>
+<td>Through R12 to J1 pin 3</td>
 <td>Output</td>
 </tr>
 <tr>
 <td>RD1</td>
-<td>START/STOP button input (external 10 kΩ pull-up, RC debounce)</td>
-<td>START/STOP button to GND</td>
+<td>START/STOP</td>
+<td>START/STOP button</td>
 <td>Input</td>
 </tr>
 <tr>
 <td>RD2</td>
-<td>UP button input (external 10 kΩ pull-up, RC debounce)</td>
-<td>UP button to GND</td>
+<td>UP</td>
+<td>UP button</td>
 <td>Input</td>
 </tr>
 <tr>
 <td>RD3</td>
-<td>DOWN button input (external 10 kΩ pull-up, RC debounce)</td>
-<td>DOWN button to GND</td>
+<td>DOWN</td>
+<td>DOWN button</td>
 <td>Input</td>
-</tr>
-<tr>
-<td>RC3</td>
-<td>UART receive (U1RX)</td>
-<td>J1 pin 1, force sensing board UART TX</td>
-<td>Input</td>
-</tr>
-<tr>
-<td>RC2</td>
-<td>UART transmit (U1TX)</td>
-<td>J1 pin 2, force sensing board UART RX</td>
-<td>Output</td>
-</tr>
-<tr>
-<td>RD0</td>
-<td>UI_RUN control signal</td>
-<td>J1 pin 3, force sensing board</td>
-<td>Output</td>
 </tr>
 <tr>
 <td>RB0</td>
-<td>Debug LED (on PCB, planned)</td>
-<td>LED + 1 kΩ resistor to GND</td>
+<td>DBG_LED</td>
+<td>Red debug LED</td>
 <td>Output</td>
 </tr>
 <tr>
 <td>RB3</td>
-<td>Debug button (on PCB, planned)</td>
-<td>Pushbutton to GND</td>
+<td>DEBUG</td>
+<td>Debug button</td>
 <td>Input</td>
-</tr>
-<tr>
-<td>RF3 / RB4</td>
-<td>On-board LED0 / SW0</td>
-<td>Built into the Curiosity Nano</td>
-<td>—</td>
-</tr>
-<tr>
-<td>RB6, RB7, MCLR</td>
-<td>Programming and debugging (ICSP)</td>
-<td>Reserved for the on-board debugger</td>
-<td>—</td>
-</tr>
-<tr>
-<td>RF0, RF1</td>
-<td>USB serial (CDC UART)</td>
-<td>Reserved for the debugger's virtual COM port</td>
-<td>—</td>
 </tr>
 <tr>
 <td>VTG</td>
-<td>Target power</td>
-<td>+5 V rail from the L7805ABV-DG</td>
-<td>Input</td>
+<td>Target supply</td>
+<td>Regulated 5 V through JP1</td>
+<td>Power</td>
 </tr>
 <tr>
 <td>VOFF</td>
-<td>Disables the Nano's own regulator</td>
-<td>Tied to GND so the board is powered through VTG</td>
-<td>Input</td>
+<td>Target regulator control</td>
+<td>Ground through JP2 in the external-power configuration</td>
+<td>Control</td>
 </tr>
 <tr>
 <td>GND</td>
+<td>Common ground</td>
+<td>UI board ground and J1 pin 8</td>
 <td>Ground</td>
-<td>Board ground, J1 pin 8</td>
-<td>—</td>
 </tr>
 </tbody>
 </table>
 <h2 id="mcc-configuration">MCC Configuration</h2>
-<p>The pin assignment was checked in MPLAB Code Configurator (MCC Melody) for the PIC18F57Q43. UART1
-runs at 9600 baud, 8N1, matching the team software proposal, with U1TX on RC2 and U1RX on RC3. DAC1
-uses VDD and VSS as references and drives DAC1OUT1 on RA2. The LCD lines, UI_RUN and the debug LED
-are GPIO outputs; the three user buttons and the debug button are GPIO inputs with the internal weak
-pull-ups disabled, because the board has external 10 kΩ pull-ups. MCC generated the code with no pin
-conflicts.
-<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../mcc-pin-grid.png" data-desc-position="bottom"><img alt="MCC pin grid view" src="../mcc-pin-grid.png" width="700"></a>
-<strong>Figure 1:</strong> MCC Pin Grid View for the UI board.
-<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../mcc-pins.png" data-desc-position="bottom"><img alt="MCC pins table with custom names" src="../mcc-pins.png" width="700"></a>
-<strong>Figure 2:</strong> Pin names and directions in MCC.
-<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../mcc-uart1.png" data-desc-position="bottom"><img alt="UART1 settings" src="../mcc-uart1.png" width="450"></a> <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../mcc-dac1.png" data-desc-position="bottom"><img alt="DAC1 settings" src="../mcc-dac1.png" width="450"></a>
-<strong>Figure 3:</strong> UART1 (9600 8N1) and DAC1 settings.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Final configuration</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UART1</td>
+<td>9600 baud, 8N1, interrupt-driven receive. TX on RC2 and RX on RC3.</td>
+<td>Communicates with the force-sensing board through J1.</td>
+</tr>
+<tr>
+<td>UART3</td>
+<td>9600 baud, 8N1, Redirect Printf enabled. TX on RF0 and RX on RF1.</td>
+<td>Sends status messages to the USB serial terminal.</td>
+</tr>
+<tr>
+<td>DAC1</td>
+<td>DAC1OUT1 on RA2 with VDD and VSS as references.</td>
+<td>Generates the audio signal for the MCP6004 amplifier.</td>
+</tr>
+<tr>
+<td>GPIO outputs</td>
+<td>RD0 is UI_RUN. RB0 is DBG_LED.</td>
+<td>Sends the session run signal and controls the debug LED.</td>
+</tr>
+<tr>
+<td>GPIO inputs</td>
+<td>RD1, RD2, RD3, and RB3 read the four buttons. The board uses external 10 kΩ pull-ups, with internal weak pull-ups disabled.</td>
+<td>Reads START/STOP, UP, DOWN, and DEBUG.</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../mcc-pin-grid.png" data-desc-position="bottom"><img alt="MCC pin grid view" src="../mcc-pin-grid.png" width="700"></a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Figure 1:</strong> MCC Pin Grid View for the UI board.</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../mcc-pins.png" data-desc-position="bottom"><img alt="MCC pins table with custom names" src="../mcc-pins.png" width="700"></a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Figure 2:</strong> Pin names and directions in MCC.</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../mcc-uart1.png" data-desc-position="bottom"><img alt="UART1 settings" src="../mcc-uart1.png" width="450"></a> <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../mcc-dac1.png" data-desc-position="bottom"><img alt="DAC1 settings" src="../mcc-dac1.png" width="450"></a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Figure 3:</strong> UART1 (9600 8N1) and DAC1 settings.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h2 id="use-of-generative-ai">Use of Generative AI</h2>
 <p>Generative AI (ChatGPT) was used to review this page against the assignment requirements and to suggest corrections and wording for the pros, cons, rationale and pin table. I reviewed every change and the part choices before submission.</p>
 <p>Query text:</p>
