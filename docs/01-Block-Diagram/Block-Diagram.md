@@ -17,6 +17,19 @@ This block diagram shows the user interface board designed by Duotao Gao for the
 
 The editable source of block diagram is available as [here](<block-diagram.drawio>) and the source and image together as [here](<block-diagram.zip>)
 
+## Relationship to Team Product Requirements
+
+| Module | Contribution to the final prototype |
+| --- | --- |
+| User buttons | START/STOP gives the user direct control over a session (UX-01). UP and DOWN select the resistance setting. The DEBUG button supports bench testing. |
+| UART1 and J1 | The UI board sends the selected resistance and the UI_RUN signal to the force-sensing board. It receives repetition and completion messages, supporting coordination between boards (SW-01 and SW-04). Repetition detection runs on the force-sensing board. |
+| UART3 and USB terminal | The terminal provides prototype status feedback related to UX-02 and UX-03. The final UI board has no onboard LCD. |
+| DAC, volume control, amplifier, and speaker | The audio path produces repetition ticks, a completion tone, and an alarm tone. The completion tone gives the user an audible notification when the target repetition count is reached (UX-05). |
+| Input protection and 5 V regulator | The regulated rail powers the controller and audio circuit that provide the user controls and feedback. |
+
+See the [Team 103 Product Requirements](https://egr304-2026-f-103.github.io/04-Product-Requirements/) for the full list.
+
+
 ## Generative AI Disclosure
 
 I used ChatGPT to help interpret the assignment requirements, organize diagram labels, and draft the overview. I also used an AI-generated guide provided by a teammate as a reference. I edited the diagram and webpage myself.
