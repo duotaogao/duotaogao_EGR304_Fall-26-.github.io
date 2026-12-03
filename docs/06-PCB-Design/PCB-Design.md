@@ -27,3 +27,25 @@ Two-layer, through-hole PCB for the GripRx user interface subsystem, designed in
 - [Gerber and drill files (ZIP)](DuotaoGao103.zip)
 ## Layout Notes
 The LCD circuitry has been removed. The Curiosity Nano connectors are positioned across the center of the board. The START/STOP, UP and DOWN buttons are along the bottom edge, with the debug button near the top-left corner. Connector J1 is below and to the left of the Nano connectors.
+
+## Physical PCB Photographs
+
+### Bare PCB Before Assembly
+
+![Bare GripRx UI PCB, top side](pcb-bare-top.png)
+
+*Top side of the bare PCB before assembly.*
+
+![Bare GripRx UI PCB, bottom side](pcb-bare-bottom.png)
+
+*Bottom side of the bare PCB before assembly.*
+
+### Assembled PCB
+
+![Assembled GripRx UI PCB, top side with speaker connected](pcb-assembled-top.png)
+
+*Component side of the assembled UI board with the speaker connected.*
+
+![Assembled GripRx UI PCB, bottom side](pcb-assembled-bottom.png)
+
+*Solder side of the assembled UI board.*
