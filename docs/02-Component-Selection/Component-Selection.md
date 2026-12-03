@@ -8,7 +8,19 @@ title: Component Selection of UI Board
 
 ## Overview
 
-This page compares three candidate solutions for every major component of my subsystem, the user interface (UI) board, and explains which one I chose and why. The components follow the blocks of my individual block diagram: the speaker, the character LCD, the op amp for the audio amplifier the 5 V voltage regulator and the 9 V wall adapter. The microcontroller (PIC18F57Q43 Curiosity Nano) and the push buttons are not compared, as the assignment instructs. All five component belong to my individual subsystem and are labeled in bold as **[Individual subsystem: UI board]**.
+This page documents the component choices for the GripRx user interface board. The final board uses pushbuttons for session controls, a speaker for audible feedback, and a USB serial terminal for prototype status information.
+
+A 16×2 character LCD was considered during the initial design. Following instructor feedback in November, the team removed the LCD to simplify the prototype. The LCD comparison below records an early design option.
+
+## Final Major Components
+
+| Component | Selected part | Role on the final UI board |
+| --- | --- | --- |
+| Microcontroller board | PIC18F57Q43 Curiosity Nano (DM164150) | Reads the buttons, generates audio through the DAC, and handles UART communication. |
+| Audio amplifier | MCP6004-I/P | Amplifies the DAC signal for audible feedback. |
+| Speaker | Same Sky CMS-3652-28L200 | Plays repetition ticks, completion tones, and alarms. |
+| 5 V linear regulator | L7805ABV-DG | Converts the adapter input to the regulated 5 V rail. |
+| Wall adapter | BestCH 9 V, 3 A (B09ZTKTLGW) | Supplies power to the UI board. |
 
 **Speaker — [Individual subsystem: UI board]**
 
@@ -55,7 +67,7 @@ This page compares three candidate solutions for every major component of my sub
 
 
 
-**LCD Display — [Individual subsystem: UI board]**
+**LCD Display — Early Design Option**
 
 1. NHD-0216K1Z-FL-YBW LCD Display
 
@@ -81,6 +93,8 @@ This page compares three candidate solutions for every major component of my sub
     | The typical current of the backlight at 5V is only 15mA, which helps to control the power supply burden.      | The 16×2 character format limits the amount of information that can be displayed at one time.      |
     | The FSTN positive display screen features a light background with dark text, making it suitable for showing text readings.      | The V0 pin requires an external contrast voltage setting to add a regulating connection. |
 
+**Selected part:** CMS-3652-28L200. Its size, cost, and wire leads made it a practical choice for the prototype. The leads connect to the J5 screw terminal. The speaker provides the completion notification for UX-05. Its 2 W rating describes the speaker's rated input power. The actual sound level depends on the amplifier and the assembled system.
+
 3. NHD-0216K1Z-NSW-BBW-L LCD Display
 
     ![](image6.png){ width="250" }
@@ -92,6 +106,8 @@ This page compares three candidate solutions for every major component of my sub
     | ----------------------------------------------------------------- | ------------------- |
     | Supports 5V power supply and parallel interface.                                           | Transmissive screens rely on backlighting to obtain readable displays.    |
     | The white backlight makes it convenient to view the content in a darker environment.                                 | The character layout cannot present a complete graphical user interface.|
+
+**Early design choice:** NHD-0216K1Z-FSW-FBW-L. Its format fit the original plan to show training information, and its lower backlight current reduced the estimated load. The final board omits the LCD, its dedicated GPIO connections, and its backlight load. Audible tones and the USB terminal provide prototype feedback.
    
 **Choice:** Option 2: NHD-0216K1Z-FSW-FBW-L LCD display
 
@@ -241,40 +257,32 @@ It is a common through-hole part with a documented alternate (LM2940CT-5.0), whi
 
 ## Microcontroller Pin Table
 
-*Table: PIC18F57Q43 Curiosity Nano pin assignments on the UI board*
-
-| MCU Pin | Function | Connected Component | Direction |
+| PIC pin | Function | Connection | Direction |
 | --- | --- | --- | --- |
-| RA2 | DAC1 audio output | Audio amplifier input (MCP6004) | Output |
-| RE0 | LCD RS (register select) | LCD pin 4 | Output |
-| RE1 | LCD E (enable) | LCD pin 6 | Output |
-| RD4 | LCD data D4 | LCD pin 11 | Output |
-| RD5 | LCD data D5 | LCD pin 12 | Output |
-| RD6 | LCD data D6 | LCD pin 13 | Output |
-| RD7 | LCD data D7 | LCD pin 14 (LCD R/W, pin 5, tied to GND) | Output |
-| RD1 | START/STOP button input (external 10 kΩ pull-up, RC debounce) | START/STOP button to GND | Input |
-| RD2 | UP button input (external 10 kΩ pull-up, RC debounce) | UP button to GND | Input |
-| RD3 | DOWN button input (external 10 kΩ pull-up, RC debounce) | DOWN button to GND | Input |
-| RC3 | UART receive (U1RX) | J1 pin 1, force sensing board UART TX | Input |
-| RC2 | UART transmit (U1TX) | J1 pin 2, force sensing board UART RX | Output |
-| RD0 | UI_RUN control signal | J1 pin 3, force sensing board | Output |
-| RB0 | Debug LED (on PCB, planned) | LED + 1 kΩ resistor to GND | Output |
-| RB3 | Debug button (on PCB, planned) | Pushbutton to GND | Input |
-| RF3 / RB4 | On-board LED0 / SW0 | Built into the Curiosity Nano | — |
-| RB6, RB7, MCLR | Programming and debugging (ICSP) | Reserved for the on-board debugger | — |
-| RF0, RF1 | USB serial (CDC UART) | Reserved for the debugger's virtual COM port | — |
-| VTG | Target power | +5 V rail from the L7805ABV-DG | Input |
-| VOFF | Disables the Nano's own regulator | Tied to GND so the board is powered through VTG | Input |
-| GND | Ground | Board ground, J1 pin 8 | — |
-
+| RA2 | DAC1OUT1 | Volume control and MCP6004 audio circuit | Output |
+| RC2 | UART1 TX | J1 pin 2, to the force-sensing board | Output |
+| RC3 | UART1 RX | J1 pin 1, from the force-sensing board | Input |
+| RF0 | UART3 TX | Curiosity Nano USB serial interface | Output |
+| RF1 | UART3 RX | Curiosity Nano USB serial interface | Input |
+| RD0 | UI_RUN | Through R12 to J1 pin 3 | Output |
+| RD1 | START/STOP | START/STOP button | Input |
+| RD2 | UP | UP button | Input |
+| RD3 | DOWN | DOWN button | Input |
+| RB0 | DBG_LED | Red debug LED | Output |
+| RB3 | DEBUG | Debug button | Input |
+| VTG | Target supply | Regulated 5 V through JP1 | Power |
+| VOFF | Target regulator control | Ground through JP2 in the external-power configuration | Control |
+| GND | Common ground | UI board ground and J1 pin 8 | Ground |
 
 ## MCC Configuration
-The pin assignment was checked in MPLAB Code Configurator (MCC Melody) for the PIC18F57Q43. UART1
-runs at 9600 baud, 8N1, matching the team software proposal, with U1TX on RC2 and U1RX on RC3. DAC1
-uses VDD and VSS as references and drives DAC1OUT1 on RA2. The LCD lines, UI_RUN and the debug LED
-are GPIO outputs; the three user buttons and the debug button are GPIO inputs with the internal weak
-pull-ups disabled, because the board has external 10 kΩ pull-ups. MCC generated the code with no pin
-conflicts.
+
+| Module | Final configuration | Purpose |
+| --- | --- | --- |
+| UART1 | 9600 baud, 8N1, interrupt-driven receive. TX on RC2 and RX on RC3. | Communicates with the force-sensing board through J1. |
+| UART3 | 9600 baud, 8N1, Redirect Printf enabled. TX on RF0 and RX on RF1. | Sends status messages to the USB serial terminal. |
+| DAC1 | DAC1OUT1 on RA2 with VDD and VSS as references. | Generates the audio signal for the MCP6004 amplifier. |
+| GPIO outputs | RD0 is UI_RUN. RB0 is DBG_LED. | Sends the session run signal and controls the debug LED. |
+| GPIO inputs | RD1, RD2, RD3, and RB3 read the four buttons. The board uses external 10 kΩ pull-ups, with internal weak pull-ups disabled. | Reads START/STOP, UP, DOWN, and DEBUG. |
 ![MCC pin grid view](mcc-pin-grid.png){ width="700" }
 **Figure 1:** MCC Pin Grid View for the UI board.
 ![MCC pins table with custom names](mcc-pins.png){ width="700" }
