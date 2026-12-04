@@ -25,3 +25,10 @@ For Version 2.0, I would evaluate a dedicated speaker driver and place RV2 where
 During integration, an unkeyed mating connector allowed the ribbon cable to be plugged in backward, and the boards could not communicate. For Version 2.0, I would specify matching keyed connectors at both ends of the cable and mark pin 1 on the boards and cable. I would also review the shared J1 pinout with the team to see whether an additional ground return could be added. Matching keyed connectors would prevent reversed insertion, and clear pin markings would make wiring faults easier to diagnose during integration.
 
 
+## Use of Generative AI
+
+I used ChatGPT (OpenAI) to help organize the Hardware V2.0 discussion around the issues documented in the team's project notes. ChatGPT also helped annotate the Rev B schematic to show where the proposed changes would apply. Queries:
+
+1. What hardware changes could make the power indicator easier to assemble and troubleshoot?
+2. How could I improve the speaker output and verify the improvement?
+3. How could I prevent the ribbon cable from being connected backward?
