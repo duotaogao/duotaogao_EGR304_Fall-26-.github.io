@@ -93,7 +93,7 @@ Quantities are for one Rev B UI subsystem. The list includes the PCB parts and t
 | SW2 | Momentary pushbutton, UP | 1 | Generic | Available stock |
 | SW3 | Momentary pushbutton, DOWN | 1 | Generic | Available stock |
 | SW4 | Momentary pushbutton, DEBUG | 1 | Generic | Available stock |
-| TP1, TP2, TP3, TP4, TP5, TP6 | Test point | 6 | Cut from a breakaway male strip | Peralta |
+| TP1, TP2, TP3, TP4, TP5, TP6 | PCB test point | 6 | — | Peralta stock |
 | U1 | 5 V linear voltage regulator | 1 | L7805ABV-DG | Available stock |
 | U1 heatsink | TO-220 heatsink | 1 | ATS-PCBT1085 | Digi-Key |
 | U2 | PIC18F57Q43 Curiosity Nano board | 1 | DM164150 | Class-issued |
@@ -105,7 +105,7 @@ Quantities are for one Rev B UI subsystem. The list includes the PCB parts and t
 
 ## Quantity and Package Notes
 
-- J6, JP1, JP2, and the test points can be cut from shared breakaway header stock.
+- J6, JP1, and JP2 can be cut from shared breakaway header stock.
 - C14 uses a radial package with a 6.3 mm body diameter and 2.5 mm lead pitch. C2 uses a 5 mm lead pitch.
 - C9 is a nonpolar ceramic capacitor. RV2 is the audio-volume control.
 - The historical request covered prototype work and spare quantities, including the LCD and its headers from the earlier design.
