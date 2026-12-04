@@ -15,17 +15,17 @@ This schematic shows the user interface (UI) board for the GripRx project. A 9 V
 
 ## Relationship to User Needs and Product Requirements
 
-The UI board provides controls and feedback for patients using the GripRx rehabilitation device. The START/STOP, UP and DOWN buttons allow the user to control a session and adjust settings. External pull-up resistors establish defined input levels, while RC networks help reduce switch bounce. Software debouncing will also be evaluated during testing.
+The UI board provides controls and feedback for patients using the GripRx rehabilitation device. The START/STOP, UP and DOWN buttons allow the user to control a session and adjust settings. External pull-up resistors establish defined input levels, while RC networks help reduce switch bounce. 
 
-The audio circuit provides audible feedback to the user. The DAC signal passes through the RV2 volume control and an MCP6004 inverting amplifier with a nominal AC gain of -2. C14 blocks DC from the speaker, and R16 limits output current. This circuit is intended to support the audible notification requirement in UX-05. Compliance with the 65 dBA target at 0.5 m has not yet been demonstrated and requires prototype testing.
+The audio circuit provides audible feedback to the user. The DAC signal passes through the RV2 volume control and an MCP6004 inverting amplifier with a nominal AC gain of -2. C14 blocks DC from the speaker, and R16 limits output current. This circuit is intended to support the audible notification requirement in UX-05. During bench testing, a full-scale 2.7 kHz square wave made the feedback tone easier to hear. The sound level at 0.5 m was not measured.
 
 Connector J1 carries UART signals, UI_RUN and a common ground between the UI board and the force sensing board. The boards use separate local power supplies; the ribbon cable does not distribute power. The input fuse and reverse-polarity diode provide electrical protection, while the 5 V regulator supplies the UI circuitry.
 
-Six test points, power-isolation jumpers, an IC socket and debugging connections support assembly and troubleshooting. Reusing class-provided components also helps control prototype cost. Final compliance with the team requirements will be evaluated through subsystem testing and team integration.
+Six test points, power-isolation jumpers, an IC socket and debugging connections support assembly and troubleshooting. Reusing class-provided components also helps control prototype cost. 
 
 ## Use of Generative AI
 
-I used ChatGPT (OpenAI) for this assignment. ChatGPT helped explain the schematic requirements, review component connections and labels, and draft and revise the webpage overview and discussion of product requirements. I provided schematic screenshots, course materials and instructor feedback, and made the changes in KiCad and on the webpage. Hardware operation remains to be tested.
+I used ChatGPT (OpenAI) for this assignment. ChatGPT helped explain the schematic requirements, review component connections and labels, and draft and revise the webpage overview and discussion of product requirements. I provided schematic screenshots, course materials and instructor feedback, and made the changes in KiCad and on the webpage.
 
 My requests included:
 
@@ -36,7 +36,7 @@ My requests included:
 5. Improving the wording and formatting of the schematic webpage.
 
 
-## Resouces
+## Resources
 
 The schematic as a PDF download is available [*here*](<Subsystem Schematic Design Duotao Gao.pdf>)
 [Download the KiCad project (ZIP)](<Subsystem Schematic Design Duotao Gao.zip>)
