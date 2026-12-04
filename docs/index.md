@@ -23,9 +23,15 @@ I designed the **user interface (UI) board**, one end of the daisy chain. It rea
 
 ## Datasheet Pages
 
-- [Block Diagram](01-Block-Diagram/Block-Diagram.md): individual block diagram of the UI board
-- [Component Selection](02-Component-Selection/Component-Selection.md): candidate parts, choices and rationale for each major component, and the microcontroller pin table
-- [Power Budget](05-Power-Budget/Power-Budget.md): power budget for the UI board
-- [Team Link](https://egr304-2026-f-103.github.io/): Team website link
-- [Schematic](04-Schematic/schematic.md): Schematic link
-- [BOM](03-BOM/BOM.md):BOM link
+- [Block Diagram](01-Block-Diagram/Block-Diagram.md)
+- [Component Selection](02-Component-Selection/Component-Selection.md)
+- [Bill of Materials](03-BOM/BOM.md)
+- [Schematic](04-Schematic/schematic.md)
+- [Power Budget](05-Power-Budget/Power-Budget.md)
+- [PCB Design](06-PCB-Design/PCB-Design.md)
+- [Subsystem Verification](07-Subsystem-Verification/Subsystem-Verification.md)
+- [Hardware V2.0](08-Hardware-V2.0/Hardware-V2.0.md)
+- [Resources](09-Resources/Resources.md)
+- [Team 103 Report](https://egr304-2026-f-103.github.io/)
+
+*Last updated: December 3, 2026.*
