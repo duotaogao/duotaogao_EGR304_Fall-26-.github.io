@@ -1378,8 +1378,6 @@
 </li>
 </ol>
 <p><strong>Early design choice:</strong> NHD-0216K1Z-FSW-FBW-L. Its format fit the original plan to show training information, and its lower backlight current reduced the estimated load. The final board omits the LCD, its dedicated GPIO connections, and its backlight load. Audible tones and the USB terminal provide prototype feedback.</p>
-<p><strong>Choice:</strong> Option 2: NHD-0216K1Z-FSW-FBW-L LCD display</p>
-<p><strong>Rationale:</strong> I choose Option 2 because it conforms to the planned 5V power supply, parallel interface and 16×2 character format, with a typical backlight current of 15mA. Although the base price has increased by $0.28, the typical backlight current has been reduced from 130mA to 15mA, which helps to alleviate the power supply burden on the UI board. Because the LCD comes on its own small PCB, I will confirm with the instructor that it is not considered a daughter board before ordering. This display supports UX-02 (grip force shown with 0.1 kgf resolution and updated at 5 Hz or faster) and UX-03 (resistance level, completed repetitions and target repetitions visible at the same time on the two 16-character lines).</p>
 <p><strong>Audio Op Amp — [Individual subsystem: UI board]</strong></p>
 <ol>
 <li>
@@ -1549,7 +1547,7 @@
 </li>
 </ol>
 <p><strong>Choice:</strong> Option 1: L7805ABV-DG 5V Voltage Regulator</p>
-<p><strong>Rationale:</strong> I chose the L7805ABV-DG, the 5 V regulator issued in class and used on all three team boards, to convert the 9 V input to 5 V. It supplies up to 1.5 A, which covers the worst-case current of the UI board (the LCD, the MCP6004 audio circuit, and the Curiosity Nano) with margin, and its 2 V dropout is satisfied by the 9 V adapter. It needs no voltage-setting resistors, the TO-220 through-hole package is easy to solder and can carry a small heatsink, and the built-in current limit and thermal shutdown protect the board. The LM2940CT-5.0 has a lower dropout but only a 1 A rating, and the R-78B5.0-1.0 is a switching module whose ripple could be heard through the audio path, while the course requires a linear regulator.
+<p><strong>Rationale:</strong> I chose the L7805ABV-DG, the 5 V regulator issued in class and used on all three team boards, to convert the 9 V input to 5 V. It supplies up to 1.5 A, which covers the worst-case current of the UI board (the MCP6004 audio circuit, the Curiosity Nano, and the other UI loads) with margin, and its 2 V dropout is satisfied by the 9 V adapter. It needs no voltage-setting resistors, the TO-220 through-hole package is easy to solder and can carry a small heatsink, and the built-in current limit and thermal shutdown protect the board. The LM2940CT-5.0 has a lower dropout but only a 1 A rating, and the R-78B5.0-1.0 is a switching module whose ripple could be heard through the audio path, while the course requires a linear regulator.
 It is a common through-hole part with a documented alternate (LM2940CT-5.0), which satisfies MF-04.
 <strong>9V AC/DC Power Adapter — [Individual subsystem: UI board]</strong></p>
 <ol>
