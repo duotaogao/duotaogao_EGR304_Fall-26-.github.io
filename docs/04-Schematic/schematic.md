@@ -39,3 +39,4 @@ My requests included:
 ## Resouces
 
 The schematic as a PDF download is available [*here*](<Subsystem Schematic Design Duotao Gao.pdf>)
+[Download the KiCad project (ZIP)](<Subsystem Schematic Design Duotao Gao.zip>)
