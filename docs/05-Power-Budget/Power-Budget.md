@@ -5,9 +5,9 @@
 The power budget includes the Curiosity Nano, the MCP6004 audio circuit and speaker load, and auxiliary loads such as LEDs, buttons, the volume potentiometer, and the bias circuit. The 9V adapter provides a single + 5V power supply to the circuit board through the L7805ABV-DG regulator. The main components adopt the maximum current value in the data sheet, and the auxiliary load adopts the upper limit of the calculated current, with an additional 25% safety margin. The absolute maximum rated value of the pin has been clearly distinguished from the normal operating current.
 
 
-![budget1](budgetPg1.png){style width:"350" height:"300;"}
+![budget1](budgetPg1.png){ width="350" }
 
-![budget2](budgetPg2.png){style width:"350" height:"300;"}
+![budget2](budgetPg2.png){ width="350" }
 
 
 
