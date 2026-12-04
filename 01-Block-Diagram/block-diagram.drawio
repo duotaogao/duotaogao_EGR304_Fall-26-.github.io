@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Team 103 Block Diagram" id="team103-bd">
-    <mxGraphModel dx="1367" dy="1063" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1700" pageHeight="900" math="0" shadow="0">
+    <mxGraphModel dx="1470" dy="1133" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1700" pageHeight="900" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -185,7 +185,7 @@
         <mxCell id="FXguA0Jw9Lvuvx53WID7-33" parent="board-ui" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;NC&lt;/font&gt;" vertex="1">
           <mxGeometry height="20" width="20" x="610" y="480" as="geometry" />
         </mxCell>
-        <mxCell id="FXguA0Jw9Lvuvx53WID7-34" parent="board-ui" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;Digital - Serial (UART, 1 pin)&lt;/font&gt;" vertex="1">
+        <mxCell id="FXguA0Jw9Lvuvx53WID7-34" parent="board-ui" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;J1 Pin 1 → UART1 RX (RC3)&lt;/font&gt;" vertex="1">
           <mxGeometry height="10" width="120" x="380" y="430" as="geometry" />
         </mxCell>
         <mxCell id="FXguA0Jw9Lvuvx53WID7-36" edge="1" parent="board-ui" source="ILOQDE0bCbjp8sYh5ZDV-85" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="FXguA0Jw9Lvuvx53WID7-35" value="">
@@ -199,7 +199,7 @@
             <mxPoint x="4" y="9" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="FXguA0Jw9Lvuvx53WID7-35" parent="board-ui" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;Digital - Serial (UART, 1 pin)&lt;/font&gt;" vertex="1">
+        <mxCell id="FXguA0Jw9Lvuvx53WID7-35" parent="board-ui" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;UART1 TX (RC2) → J1 Pin 2&lt;/font&gt;" vertex="1">
           <mxGeometry height="10" width="160" x="440" y="385" as="geometry" />
         </mxCell>
         <mxCell id="FXguA0Jw9Lvuvx53WID7-38" parent="board-ui" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;Digital - Parallel (0 - 5VDC, 1 pin)&lt;/font&gt;" vertex="1">
@@ -237,6 +237,15 @@
         </mxCell>
         <mxCell id="LQcq9rN9_bVwkROPNMIK-6" parent="board-ui" style="rounded=0;whiteSpace=wrap;html=1;" value="Debug Button" vertex="1">
           <mxGeometry height="45" width="50" x="670" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="WyRgbwWnNwIy_x2py8iQ-1" parent="board-ui" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="UART3 (RF0 TX / RF1 RX) ↔ Onboard USB-to-Serial Debugger ↔ PC USB Terminal" vertex="1">
+          <mxGeometry height="20" width="160" x="280" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="WyRgbwWnNwIy_x2py8iQ-2" edge="1" parent="board-ui" source="WyRgbwWnNwIy_x2py8iQ-1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="415" y="400" as="sourcePoint" />
+            <mxPoint x="465" y="350" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
