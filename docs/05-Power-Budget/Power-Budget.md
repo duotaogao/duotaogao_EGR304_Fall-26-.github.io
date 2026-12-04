@@ -11,7 +11,7 @@ The power budget includes the Curiosity Nano, the MCP6004 audio circuit and spea
 
 
 
-## Conclusions
+
 
 ## Conclusions
 
