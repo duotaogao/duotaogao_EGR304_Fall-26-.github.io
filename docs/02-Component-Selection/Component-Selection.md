@@ -279,6 +279,7 @@ It is a common through-hole part with a documented alternate (LM2940CT-5.0), whi
 | DAC1 | DAC1OUT1 on RA2 with VDD and VSS as references. | Generates the audio signal for the MCP6004 amplifier. |
 | GPIO outputs | RD0 is UI_RUN. RB0 is DBG_LED. | Sends the session run signal and controls the debug LED. |
 | GPIO inputs | RD1, RD2, RD3, and RB3 read the four buttons. The board uses external 10 kΩ pull-ups, with internal weak pull-ups disabled. | Reads START/STOP, UP, DOWN, and DEBUG. |
+
 ![MCC pin grid view](mcc-pin-grid.png){ width="700" }
 **Figure 1:** MCC Pin Grid View for the UI board.
 ![MCC pins table with custom names](mcc-pins.png){ width="700" }
