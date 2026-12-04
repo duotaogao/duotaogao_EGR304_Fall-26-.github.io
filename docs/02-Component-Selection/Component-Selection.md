@@ -63,7 +63,7 @@ A 16×2 character LCD was considered during the initial design. Following instru
    
 **Choice:** Option 2: CMS-3652-28L200 speaker
 
-**Rationale:** I chose the CMS-3652-28L200 because it is the cheapest among the three candidate models, compact in size, and comes with leads for easy connection to the J5. Its nominal impedance is 8Ω and the rated input power is 2W. The actual sound effect after being combined with the MCP6004 amplifier, series resistor and housing will be verified in the prototype test. This choice supports UX-05, which requires the end-of-target notification to be audible at 65 dBA or more at 0.5 m, and keeps the board within the MF-05 prototype cost target.
+**Rationale:** I chose the CMS-3652-28L200 because it is the cheapest among the three candidate models, compact in size, and comes with leads for easy connection to the J5. Its nominal impedance is 8Ω and the rated input power is 2W. During bench testing, the speaker output was initially quiet. Using a full-scale 2.7 kHz square wave made the feedback tone easier to hear. This choice supports UX-05, which requires the end-of-target notification to be audible at 65 dBA or more at 0.5 m, and keeps the board within the MF-05 prototype cost target.
 
 
 
