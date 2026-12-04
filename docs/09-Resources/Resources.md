@@ -15,3 +15,7 @@ This project contains the firmware for the PIC18F57Q43 Curiosity Nano on the Gri
 The final prototype did not use any 3D-printed parts.
 
 
+I used ChatGPT (OpenAI) to help document the firmware archive and check its download link on the Resources page.
+Queries:
+
+1. Which MPLAB X project should I include on the Resources page?
