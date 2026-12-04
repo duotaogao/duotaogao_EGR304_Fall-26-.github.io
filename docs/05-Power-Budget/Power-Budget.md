@@ -20,3 +20,12 @@ The estimated load on the final UI board's +5 V rail is 393.25 mA. Applying a 25
 ## Resources
 
 The power budget as a PDF download is available [*here*](Duotao_Gao_Power_Budget.pdf), and a Microsoft Excel Sheet [*here*](Duotao_Gao_Power_Budget.xlsx).
+
+I used ChatGPT (OpenAI) to identify the LCD and backlight entries to remove from the final power budget, recalculate the +5 V rail current, and revise the conclusion. ChatGPT also helped convert the updated Excel workbook to PDF and prepare the two images for this page.
+
+**AI disclosure**
+
+I used ChatGPT (OpenAI) to identify the LCD and backlight entries to remove from the final power budget, recalculate the +5 V rail current, and revise the conclusion. ChatGPT also helped convert the updated Excel workbook to PDF and prepare the two images for this page. Queries:
+
+1. Which entries should I remove from the power budget after removing the LCD?
+2. What should the conclusion report after updating the current budget?
