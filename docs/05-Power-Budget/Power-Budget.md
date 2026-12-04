@@ -23,7 +23,7 @@ The power budget as a PDF download is available [*here*](Duotao_Gao_Power_Budget
 
 I used ChatGPT (OpenAI) to identify the LCD and backlight entries to remove from the final power budget, recalculate the +5 V rail current, and revise the conclusion. ChatGPT also helped convert the updated Excel workbook to PDF and prepare the two images for this page.
 
-**AI disclosure**
+## Use of Generative AI
 
 I used ChatGPT (OpenAI) to identify the LCD and backlight entries to remove from the final power budget, recalculate the +5 V rail current, and revise the conclusion. ChatGPT also helped convert the updated Excel workbook to PDF and prepare the two images for this page. Queries:
 
