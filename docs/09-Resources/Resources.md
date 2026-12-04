@@ -14,6 +14,7 @@ This project contains the firmware for the PIC18F57Q43 Curiosity Nano on the Gri
 
 The final prototype did not use any 3D-printed parts.
 
+## Use of Generative AI
 
 I used ChatGPT (OpenAI) to help document the firmware archive and check its download link on the Resources page.
 Queries:
