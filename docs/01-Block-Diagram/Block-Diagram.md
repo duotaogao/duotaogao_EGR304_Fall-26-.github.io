@@ -6,7 +6,8 @@ tags:
 ---
 
 ## Overview
-This block diagram shows the user interface board designed by Duotao Gao for the GripRx project of Team 103. The Microchip PIC18F57Q43 Curiosity Nano reads the start/stop, up and down buttons and generates sound feedback through the DAC, volume control, an MCP6004 inverting amplifier, and a speaker. The user interface board is connected to the force gauge board via the J1 connector using UART, UI_RUN signals and the common ground. The proposed power supply scheme is a 9V wall-plug power supply and a 5V linear voltage regulator. Component selection and electrical parameters will be verified during the detailed design stage.
+
+The GripRx UI board reads the session-control buttons and generates audible feedback. UART1 connects the PIC18F57Q43 Curiosity Nano to the force-sensing board through J1, and UART3 connects to the PC USB serial terminal through the onboard debugger. The board uses a 9 V wall adapter and an L7805ABV-DG regulator to supply its 5 V rail.
 
 
 
