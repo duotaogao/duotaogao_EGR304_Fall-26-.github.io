@@ -49,3 +49,10 @@ The LCD circuitry has been removed. The Curiosity Nano connectors are positioned
 ![Assembled GripRx UI PCB, bottom side](pcb-assembled-bottom.png)
 
 *Solder side of the assembled UI board.*
+
+## Use of Generative AI
+
+I used ChatGPT (OpenAI) to identify the top and bottom views in my bare and assembled PCB photographs, rename and convert the images to PNG, and format the photo captions and image links on this page. Queries:
+
+1. Which photographs show the bare PCB and which show the assembled PCB?
+2. How should I name and display the four photographs on the PCB Design page?
